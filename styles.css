@@ -1,51 +1,478 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;700;900&display=swap');
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#12001f;color:#fff;font-family:'Poppins',sans-serif;line-height:1.6}
-.topbar{background:#c8ff00;color:#000;text-align:center;padding:10px;font-weight:900;font-size:13px;letter-spacing:1px}
-header{background:linear-gradient(135deg,#7b00ff,#ff006e,#ffbe0b);padding:35px 20px;text-align:center}
-.pelota{font-size:70px;display:inline-block;animation:rebote 1s infinite alternate}
-@keyframes rebote{from{transform:translateY(0) rotate(0)}to{transform:translateY(-15px) rotate(25deg)}}
-header h1{font-family:'Bebas Neue',sans-serif;font-size:62px;letter-spacing:3px;line-height:1;text-shadow:3px 3px 0 #00000033}
-header p{font-size:18px;font-weight:700;margin:8px 0 15px}
-.btn-principal{background:#c8ff00;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:900;font-size:17px;cursor:pointer}
-nav{background:#1a0033;display:flex;justify-content:center;gap:18px;padding:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-nav a{color:#fff;text-decoration:none;font-weight:700}
-nav a:hover{color:#c8ff00}
-.hoy{padding:35px 20px}
-.hoy h2,.hero h2,.top h2{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:2px;text-align:center;margin-bottom:20px}
-.hoy-grid,.top-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-.hoy-card{background:#fff;color:#111;width:300px;padding:22px;border-radius:20px}
-.hoy-card span{font-size:30px}
-.hoy-card h3{margin:8px 0}
-.tag{background:#ff006e;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:900}
-.hero{background:linear-gradient(90deg,#2d00ff,#ff006e);text-align:center;padding:40px 20px;margin:0 15px;border-radius:25px}
-.stats{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:20px}
-.stats div{background:#ffffff22;padding:15px 20px;border-radius:15px;min-width:140px}
-.stats b{font-size:28px;color:#c8ff00}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:30px 15px}
-.card{background:#fff;color:#111;width:280px;padding:24px;border-radius:20px}
-.card h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#7b00ff}
-.melissa{background:#fff;color:#111;margin:15px;border-radius:25px;padding:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-.melissa img{width:260px;border-radius:20px;border:5px solid #ff006e;object-fit:cover}
-.melissa-text{flex:1;min-width:260px}
-.melissa-text h2{font-family:'Bebas Neue',sans-serif;font-size:40px;color:#d00000}
-.dato{background:#ffe8a3;padding:12px;border-radius:12px;margin-top:12px;font-weight:700}
-.top{padding:20px}
-.top-card{background:linear-gradient(180deg,#7b00ff,#ff006e);width:280px;padding:22px;border-radius:20px;text-align:center}
-.num{font-family:'Bebas Neue',sans-serif;font-size:50px;color:#c8ff00}
-.encuesta{background:linear-gradient(135deg,#ff006e,#7b00ff);margin:15px;border-radius:25px;padding:30px 20px;text-align:center}
-.encuesta h2{font-family:'Bebas Neue',sans-serif;font-size:38px}
-.pregunta{background:#ffffff22;padding:18px;border-radius:15px;margin:15px auto;max-width:600px;text-align:left}
-.pregunta label{display:block;margin:8px 0;background:#fff;color:#111;padding:10px;border-radius:10px;cursor:pointer}
-.btn{background:#c8ff00;color:#000;border:none;padding:14px 26px;border-radius:30px;font-weight:900;cursor:pointer}
-.btn-dark{background:#12001f;color:#fff}
-#resultado{background:#fff;color:#111;padding:15px;border-radius:15px;margin-top:15px;font-weight:700;display:none}
-.doble{display:flex;flex-wrap:wrap;gap:18px;margin:15px;justify-content:center}
-.calendario{background:#fff;color:#111;padding:25px;border-radius:20px;flex:1;min-width:280px}
-.calendario h2{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#7b00ff}
-.calendario p{margin:12px 0;border-bottom:1px solid #eee;padding-bottom:10px}
-.juego{background:#c8ff00;color:#111;text-align:center;padding:25px;border-radius:20px;flex:1;min-width:280px}
-#marcador{font-size:50px;font-weight:900}
-.frase{background:linear-gradient(90deg,#ff006e,#ffbe0b);margin:15px;padding:30px;text-align:center;border-radius:25px;font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;line-height:1.3}
-.frase span{font-family:'Poppins',sans-serif;font-size:16px}
-footer{text-align:center;padding:20px;background:#000;font-size:14px}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #080d18;
+    color: white;
+    overflow-x: hidden;
+}
+
+:root {
+    --orange: #ff6b35;
+    --blue: #123c69;
+    --dark: #080d18;
+    --gray: #aeb8c9;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.section {
+    padding: 100px 9%;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(5,10,20,.95), rgba(5,10,20,.35)),
+        url("https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=2000&q=90") center/cover;
+}
+
+.navbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 30px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    background: rgba(8,13,24,.35);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.hero-content {
+    max-width: 750px;
+    padding: 0 9%;
+    animation: appear 1.2s ease;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 105px);
+    font-weight: 900;
+    line-height: .98;
+    letter-spacing: -5px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.history-text h2 span,
+.player h2 span {
+    color: var(--orange);
+}
+
+.hero-description {
+    color: #d1d7e1;
+    line-height: 1.8;
+    margin: 25px 0 35px;
+    max-width: 490px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 17px 28px;
+    background: var(--orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: white;
+    color: var(--dark);
+    transform: translateY(-5px);
+}
+
+.hero-number {
+    position: absolute;
+    bottom: 35px;
+    right: 9%;
+    font-size: 13px;
+    color: white;
+    letter-spacing: 4px;
+}
+
+/* TÍTULOS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2,
+.history-text h2,
+.player h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.section-heading p:last-child {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* INTRODUCCIÓN */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.intro-image img {
+    height: 440px;
+    border-radius: 8px;
+}
+
+.intro-text h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.intro-text p,
+.history-text p,
+.player-content p {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.stat-row {
+    display: flex;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.stat-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-row strong {
+    font-size: 38px;
+    color: var(--orange);
+}
+
+.stat-row small {
+    font-size: 10px;
+    color: var(--gray);
+}
+
+/* REGLAS */
+
+.rules {
+    background: #0d1524;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.info-card {
+    position: relative;
+    padding: 35px 28px;
+    background: #141f32;
+    border: 1px solid #26344b;
+    border-radius: 8px;
+    transition: .4s;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--orange);
+    background: #1a2940;
+}
+
+.card-number {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    color: #42516a;
+    font-weight: 900;
+    font-size: 25px;
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+.info-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--gray);
+}
+
+/* HISTORIA */
+
+.history {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.history-image img {
+    height: 480px;
+    border-radius: 8px;
+}
+
+.history-date {
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--orange);
+    margin-top: 30px;
+}
+
+.history-date span {
+    display: block;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* JUGADORA */
+
+.player {
+    background: linear-gradient(120deg, #102b4c, #091321);
+}
+
+.player-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.player-image img {
+    height: 470px;
+    border-radius: 8px;
+}
+
+/* GALERÍA */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-grid img {
+    height: 300px;
+    border-radius: 8px;
+    transition: .4s;
+    filter: brightness(.8);
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+    filter: brightness(1);
+}
+
+/* BANNER FINAL */
+
+.final-banner {
+    text-align: center;
+    padding: 110px 20px;
+    background:
+        linear-gradient(rgba(5,10,20,.85), rgba(5,10,20,.9)),
+        url("https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+
+.final-banner p {
+    color: var(--orange);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+.final-banner h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.1;
+    margin: 20px 0 35px;
+    font-weight: 900;
+}
+
+.final-banner h2 span {
+    color: var(--orange);
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #050912;
+}
+
+footer p {
+    margin: 15px 0;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+footer small {
+    color: #657086;
+    font-size: 11px;
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADAPTACIÓN A CELULARES Y TABLETS */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .intro-grid,
+    .history,
+    .player-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .intro-image img,
+    .history-image img,
+    .player-image img {
+        height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section {
+        padding: 70px 6%;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-content {
+        padding: 0 6%;
+        margin-top: 100px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .cards-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid img {
+        height: 260px;
+    }
+
+    .stat-row {
+        gap: 18px;
+    }
+
+    .stat-row strong {
+        font-size: 30px;
+    }
+
+    .stat-row small {
+        font-size: 9px;
+    }
+
+    .history-date {
+        font-size: 48px;
+    }
+}
